@@ -1,4 +1,5 @@
 "use client";
+
 import { motion } from "framer-motion";
 import { Mail, MapPin, Phone, Send, CheckCircle2, Loader2 } from "lucide-react";
 import { useState } from "react";
@@ -52,159 +53,155 @@ const Contact = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-
-    // Simulate form submission
     setTimeout(() => {
       setIsSubmitting(false);
       setIsSubmitted(true);
       setFormData({ name: "", email: "", subject: "", message: "" });
-
-      // Reset success message after 3 seconds
       setTimeout(() => setIsSubmitted(false), 3000);
     }, 2000);
-  };
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.6,
-      },
-    },
   };
 
   return (
     <section
       id="contact"
-      className="min-h-screen bg-gradient-to-b from-neutral-900 to-neutral-950 px-6 md:px-10 lg:px-20 py-20"
+      className="min-h-screen transition-colors duration-500
+                 bg-gradient-to-b from-white via-gray-50 to-gray-100
+                 dark:from-neutral-950 dark:via-neutral-900 dark:to-neutral-950
+                 px-6 md:px-10 lg:px-20 py-20"
     >
       <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
-        variants={containerVariants}
-        className="max-w-7xl mx-auto"
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="max-w-6xl mx-auto"
       >
-        {/* Section Header */}
-        <motion.div variants={itemVariants} className="text-center mb-16">
+        {/* Header */}
+        <div className="text-center mb-16">
           <motion.h2
-            className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4"
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            className="text-4xl md:text-5xl lg:text-6xl font-bold 
+                       bg-gradient-to-r from-purple-500 via-pink-500 to-blue-500 
+                       bg-clip-text text-transparent"
           >
             Get In Touch
           </motion.h2>
+
           <motion.div
-            className="w-20 h-1 bg-gradient-to-r from-purple-500 to-blue-500 mx-auto mb-4"
+            className="w-20 h-1 bg-gradient-to-r from-purple-500 to-blue-500 mx-auto mt-4"
             initial={{ width: 0 }}
             whileInView={{ width: 80 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
           />
-          <motion.p
-            className="text-neutral-400 text-lg max-w-2xl mx-auto"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-          >
+
+          <p className="text-neutral-600 dark:text-neutral-400 text-lg mt-6 max-w-2xl mx-auto leading-relaxed">
             Have a project in mind or just want to say hi? Feel free to reach
-            out!
-          </motion.p>
-        </motion.div>
+            out anytime.
+          </p>
+        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Contact Info */}
-          <motion.div variants={containerVariants} className="space-y-6">
-            <motion.div variants={itemVariants}>
-              <Card className="bg-neutral-800/30 backdrop-blur-sm border-neutral-700">
-                <CardHeader>
-                  <CardTitle className="text-2xl text-white">
-                    Let's Talk
-                  </CardTitle>
-                  <CardDescription>
-                    I'm always open to discussing new projects, creative ideas,
-                    or opportunities to be part of your vision.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-neutral-400 leading-relaxed">
-                    Whether you have a question or just want to say hello, I'll
-                    try my best to get back to you! Let's create something
-                    amazing together.
-                  </p>
-                </CardContent>
-              </Card>
-            </motion.div>
-
-            {/* Contact Cards */}
-            <motion.div variants={containerVariants} className="space-y-4">
-              {contactInfo.map((info, index) => (
-                <motion.a
-                  key={index}
-                  href={info.link}
-                  variants={itemVariants}
-                  whileHover={{ x: 10, scale: 1.02 }}
-                >
-                  <Card className="bg-neutral-800/50 backdrop-blur-sm border-neutral-700 hover:border-neutral-600 transition-all group">
-                    <CardContent className="p-6">
-                      <div className="flex items-center gap-4">
-                        <motion.div
-                          className={`p-3 rounded-lg bg-gradient-to-br ${info.color} bg-opacity-10`}
-                          whileHover={{ rotate: 360 }}
-                          transition={{ duration: 0.6 }}
-                        >
-                          <div className="text-white">{info.icon}</div>
-                        </motion.div>
-                        <div className="flex-1">
-                          <p className="text-sm text-neutral-500 mb-1">
-                            {info.title}
-                          </p>
-                          <p className="text-white font-medium">{info.value}</p>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                </motion.a>
-              ))}
-            </motion.div>
-          </motion.div>
-
-          {/* Contact Form */}
-          <motion.div variants={itemVariants}>
-            <Card className="bg-neutral-800/30 backdrop-blur-sm border-neutral-700">
+        {/* Main Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+          {/* Left Side */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="space-y-6"
+          >
+            {/* Intro Card */}
+            <Card
+              className="bg-white/70 dark:bg-neutral-800/40 
+                             backdrop-blur-md border border-gray-200 
+                             dark:border-neutral-700 hover:border-purple-400/50 
+                             dark:hover:border-purple-500/50 
+                             transition-all shadow-md dark:shadow-none"
+            >
               <CardHeader>
-                <CardTitle className="text-2xl text-white">
-                  Send a Message
+                <CardTitle className="text-2xl text-neutral-800 dark:text-white">
+                  Let's Collaborate
                 </CardTitle>
-                <CardDescription>
-                  Fill out the form below and I'll get back to you as soon as
-                  possible
+                <CardDescription className="text-neutral-500 dark:text-neutral-400">
+                  Open to freelance work, partnerships, and creative projects.
                 </CardDescription>
               </CardHeader>
               <CardContent>
+                <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                  Whether you want to discuss a new idea or get some feedback,
+                  I’m always happy to chat.
+                </p>
+              </CardContent>
+            </Card>
+
+            {/* Contact Info Cards */}
+            {contactInfo.map((info, i) => (
+              <motion.a
+                key={i}
+                href={info.link}
+                whileHover={{ x: 10, scale: 1.02 }}
+                className="block"
+              >
+                <Card
+                  className="bg-white/60 dark:bg-neutral-800/50 
+                                 backdrop-blur-md border border-gray-200 
+                                 dark:border-neutral-700 hover:border-purple-400/50 
+                                 dark:hover:border-purple-500/50 
+                                 transition-all group shadow-sm dark:shadow-none"
+                >
+                  <CardContent className=" flex items-center gap-4">
+                    <motion.div
+                      className={`p-3 rounded-lg bg-gradient-to-br ${info.color} bg-opacity-10`}
+                      whileHover={{ rotate: 360 }}
+                      transition={{ duration: 0.6 }}
+                    >
+                      <div className="text-neutral-800 dark:text-white">
+                        {info.icon}
+                      </div>
+                    </motion.div>
+                    <div>
+                      <p className="text-sm text-neutral-500 dark:text-neutral-400 mb-1">
+                        {info.title}
+                      </p>
+                      <p className="text-neutral-800 dark:text-white font-medium">
+                        {info.value}
+                      </p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.a>
+            ))}
+          </motion.div>
+
+          {/* Right Side - Contact Form */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+          >
+            <Card
+              className="bg-white/80 dark:bg-neutral-800/40 
+                             backdrop-blur-md border border-gray-200 
+                             dark:border-neutral-700 shadow-md dark:shadow-none 
+                             hover:border-purple-400/50 dark:hover:border-purple-500/50"
+            >
+              <CardHeader>
+                <CardTitle className="text-2xl text-neutral-800 dark:text-white">
+                  Send a Message
+                </CardTitle>
+                <CardDescription className="text-neutral-500 dark:text-neutral-400">
+                  Fill out the form below and I’ll get back to you soon.
+                </CardDescription>
+              </CardHeader>
+
+              <CardContent>
                 <form onSubmit={handleSubmit} className="space-y-6">
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: 0.2 }}
-                  >
-                    <Label htmlFor="name" className="text-neutral-300">
+                  {/* Name */}
+                  <div>
+                    <Label
+                      htmlFor="name"
+                      className="text-neutral-700 dark:text-neutral-300"
+                    >
                       Name *
                     </Label>
                     <Input
@@ -214,19 +211,20 @@ const Contact = () => {
                       onChange={(e) =>
                         setFormData({ ...formData, name: e.target.value })
                       }
-                      className="mt-2 bg-neutral-900/50 border-neutral-700 text-white placeholder:text-neutral-500 focus:border-purple-500"
+                      className="mt-2 bg-gray-100 dark:bg-neutral-900 border-gray-300 dark:border-neutral-700 
+                                 text-neutral-900 dark:text-white placeholder:text-neutral-500 
+                                 focus:border-purple-500"
                       placeholder="Your name"
                       required
                     />
-                  </motion.div>
+                  </div>
 
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: 0.3 }}
-                  >
-                    <Label htmlFor="email" className="text-neutral-300">
+                  {/* Email */}
+                  <div>
+                    <Label
+                      htmlFor="email"
+                      className="text-neutral-700 dark:text-neutral-300"
+                    >
                       Email *
                     </Label>
                     <Input
@@ -236,19 +234,20 @@ const Contact = () => {
                       onChange={(e) =>
                         setFormData({ ...formData, email: e.target.value })
                       }
-                      className="mt-2 bg-neutral-900/50 border-neutral-700 text-white placeholder:text-neutral-500 focus:border-purple-500"
+                      className="mt-2 bg-gray-100 dark:bg-neutral-900 border-gray-300 dark:border-neutral-700 
+                                 text-neutral-900 dark:text-white placeholder:text-neutral-500 
+                                 focus:border-purple-500"
                       placeholder="your@email.com"
                       required
                     />
-                  </motion.div>
+                  </div>
 
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: 0.4 }}
-                  >
-                    <Label htmlFor="subject" className="text-neutral-300">
+                  {/* Subject */}
+                  <div>
+                    <Label
+                      htmlFor="subject"
+                      className="text-neutral-700 dark:text-neutral-300"
+                    >
                       Subject *
                     </Label>
                     <Input
@@ -258,19 +257,20 @@ const Contact = () => {
                       onChange={(e) =>
                         setFormData({ ...formData, subject: e.target.value })
                       }
-                      className="mt-2 bg-neutral-900/50 border-neutral-700 text-white placeholder:text-neutral-500 focus:border-purple-500"
-                      placeholder="Project inquiry, collaboration, etc."
+                      className="mt-2 bg-gray-100 dark:bg-neutral-900 border-gray-300 dark:border-neutral-700 
+                                 text-neutral-900 dark:text-white placeholder:text-neutral-500 
+                                 focus:border-purple-500"
+                      placeholder="Collaboration, project idea, etc."
                       required
                     />
-                  </motion.div>
+                  </div>
 
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: 0.5 }}
-                  >
-                    <Label htmlFor="message" className="text-neutral-300">
+                  {/* Message */}
+                  <div>
+                    <Label
+                      htmlFor="message"
+                      className="text-neutral-700 dark:text-neutral-300"
+                    >
                       Message *
                     </Label>
                     <Textarea
@@ -280,24 +280,24 @@ const Contact = () => {
                         setFormData({ ...formData, message: e.target.value })
                       }
                       rows={6}
-                      className="mt-2 bg-neutral-900/50 border-neutral-700 text-white placeholder:text-neutral-500 focus:border-purple-500 resize-none"
-                      placeholder="Tell me about your project or idea..."
+                      className="mt-2 bg-gray-100 dark:bg-neutral-900 border-gray-300 dark:border-neutral-700 
+                                 text-neutral-900 dark:text-white placeholder:text-neutral-500 
+                                 focus:border-purple-500 resize-none"
+                      placeholder="Tell me about your project..."
                       required
                     />
-                  </motion.div>
+                  </div>
 
-                  <Separator className="bg-neutral-700" />
+                  <Separator className="bg-gray-200 dark:bg-neutral-700" />
 
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: 0.6 }}
-                  >
+                  {/* Submit Button */}
+                  <div>
                     <Button
                       type="submit"
                       disabled={isSubmitting || isSubmitted}
-                      className="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white"
+                      className="w-full bg-gradient-to-r from-purple-600 to-blue-600 
+                                 hover:from-purple-700 hover:to-blue-700 
+                                 text-white transition-all"
                       size="lg"
                     >
                       {isSubmitting ? (
@@ -317,7 +317,7 @@ const Contact = () => {
                         </>
                       )}
                     </Button>
-                  </motion.div>
+                  </div>
                 </form>
               </CardContent>
             </Card>

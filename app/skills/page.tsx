@@ -45,7 +45,6 @@ const Skills = () => {
         { name: "Express", level: 88 },
         { name: "Python", level: 75 },
         { name: "REST API", level: 92 },
-        { name: "GraphQL", level: 70 },
         { name: "WebSocket", level: 80 },
       ],
     },
